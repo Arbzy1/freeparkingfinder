@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Free Parking Finder draft mark (ADE-62), for Aden's approval.
+       Theme #0b1220; white P in a ring over yellow/green kerb stripes. -->
+  <rect width="512" height="512" fill="#0b1220"/>
+  <circle cx="256" cy="226" r="150" fill="none" stroke="#ffffff" stroke-width="23"/>
+  <text x="256" y="226" font-family="Arial, Helvetica, sans-serif" font-size="266"
+        font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">P</text>
+  <line x1="72" y1="420" x2="440" y2="420" stroke="#f5c542" stroke-width="18"/>
+  <line x1="72" y1="448" x2="317" y2="448" stroke="#2ecc71" stroke-width="18"/>
+</svg>
