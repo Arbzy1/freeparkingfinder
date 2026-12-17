@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free parking finder — areas included</title>
+  <title>Free parking finder: areas covered</title>
+  <meta name="description" content="Which UK places the Free Parking Finder map covers, and how exact the data is in each one.">
   <style>
     :root {
       color-scheme: light;
@@ -60,6 +61,14 @@
     }
     ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
     li { margin: 0.2rem 0; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.9rem; border-top: 1px solid var(--line); }
+    tr:first-child th, tr:first-child td { border-top: 0; }
+    th { width: 9.5rem; font-weight: 650; }
+    figure { margin: 1.6rem 0 0; }
+    figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 0.4rem; }
+    .key { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 50%; margin-right: 0.5rem; vertical-align: -0.08rem; box-sizing: border-box; }
+    .key.line { width: 1.5rem; height: 0.4rem; border-radius: 2px; vertical-align: 0.15rem; }
     footer { color: var(--muted); font-size: 0.92rem; margin-top: 2rem; }
     @media (max-width: 700px) {
       .grid { grid-template-columns: 1fr; }
@@ -71,46 +80,58 @@
   <main>
     <header>
       <h1>Free parking finder</h1>
-      <p class="lead">Published parking restrictions, read from the kerb. A blank road is not free parking.</p>
+      <p class="lead">Where you can park for free, from the council's own published rules. Search a place, pick a time, and see what is free then.</p>
       <div class="actions">
         <a class="button" href="https://freeparkingfinder.aden.website">Open the map</a>
-        <a class="text" href="https://github.com/Arbzy1/freeparkingfinder">Source on GitHub</a>
+        <a class="text" href="https://github.com/Arbzy1/freeparkingfinder">Project on GitHub</a>
       </div>
-      <img class="shot" src="docs/sutton.png" alt="Sutton borough on the parking map, with free bays listed beside the streets">
+      <img class="shot" src="docs/islington-kerb-bays.png" alt="Islington on a Sunday afternoon: green lines mark each bay that is free, with the time it stops being free">
     </header>
-    <p class="note">The sign at the kerb wins. A gap between lines is not a free space. A zone shape is the controlled area, not a bay on every street.</p>
+    <p class="note">The sign at the kerb wins. A blank road is not free parking. It means we have no data for it.</p>
 
-    <div class="grid">
-      <article>
-        <h2>Kerb lines</h2>
-        <ul>
-          <li>Camden</li>
-          <li>City of London</li>
-          <li>Epsom and Ewell</li>
-          <li>Islington</li>
-          <li>Kingston upon Thames</li>
-          <li>Southwark</li>
-          <li>Sutton</li>
-          <li>Transport for London red routes</li>
-        </ul>
-      </article>
-      <article>
-        <h2>Zones and whole streets</h2>
-        <ul>
-          <li>Barking and Dagenham — zones</li>
-          <li>Enfield — zones</li>
-          <li>Wandsworth — zones</li>
-          <li>Hammersmith and Fulham</li>
-          <li>Harrow</li>
-          <li>Kensington and Chelsea</li>
-          <li>Lambeth</li>
-          <li>Merton</li>
-          <li>Newham</li>
-        </ul>
-      </article>
-    </div>
-    <p>Epsom and Ewell also marks some roads where the council file had no restriction line. That mark is only for those roads. Cardiff is a list of blue permit streets, and the hours stay on the sign. A few extra bays come from OpenStreetMap and do not fill a borough.</p>
-    <footer>Map data © OpenStreetMap contributors. Basemap by OpenFreeMap.</footer>
+    <h2>How to read the map</h2>
+    <table>
+      <tr><th scope="row"><span class="key line" style="background:#1f7a37"></span>Line</th><td>The bay is here. Green means it is free at the time you chose.</td></tr>
+      <tr><th scope="row"><span class="key" style="background:#1f7a37"></span>Green dot</th><td>The road's permit zone is off for your whole stay. Look for a marked bay on that road.</td></tr>
+      <tr><th scope="row"><span class="key" style="background:#fff;border:3px solid #1f7a37"></span>Green ring</th><td>The council's traffic order lists no restriction on part of the road. Check for newer signs.</td></tr>
+      <tr><th scope="row"><span class="key" style="background:#f59e0b"></span>Amber dot</th><td>The zone is probably off, but its hours are not confirmed or they vary.</td></tr>
+      <tr><th scope="row"><span class="key" style="background:#fff;border:3px solid #ea580c"></span>Orange ring</th><td>The zone is on, or we do not have its hours.</td></tr>
+    </table>
+
+    <figure>
+      <img class="shot" src="docs/bow-free-roads.png" alt="Bow on a Tuesday at 7pm: green dots mark roads whose permit zone has ended for the day">
+      <figcaption>Bow, Tuesday 7pm. Green dots are roads whose permit zone has finished for the day.</figcaption>
+    </figure>
+
+    <h2>Exact bays or yellow lines</h2>
+    <table>
+      <tr><th scope="row">London</th><td>Camden, City of London, Haringey, Harrow, Islington, Kingston upon Thames, Lambeth, Southwark, Sutton, Westminster, and Transport for London red routes</td></tr>
+      <tr><th scope="row">South East</th><td>All of Surrey, Eastbourne, Hastings, Lewes, Rother, Southampton, Portsmouth, Bracknell Forest</td></tr>
+      <tr><th scope="row">South West</th><td>Bristol</td></tr>
+      <tr><th scope="row">East</th><td>Cambridge, Fenland, Huntingdonshire, South Cambridgeshire, Norwich, the rest of Norfolk, St Albans, Brentwood</td></tr>
+      <tr><th scope="row">Midlands</th><td>Nottingham, all of Staffordshire outside Stoke-on-Trent, Telford and Wrekin, Wolverhampton, Dudley</td></tr>
+      <tr><th scope="row">North</th><td>Leeds, Sheffield, Bradford, Kirklees, York, Harrogate, Blackpool, Cheshire West and Chester, Northumberland</td></tr>
+      <tr><th scope="row">Scotland</th><td>Edinburgh, North Ayrshire, Angus</td></tr>
+    </table>
+    <p class="note">Some of these are only partly complete. Camden, the City of London and Westminster have bays but no yellow lines. York has yellow lines but no bays. Bay hours are often missing in Edinburgh, Nottingham, Bradford and Wolverhampton, and most line hours are missing in Dudley and Angus. Chelmsford and East Cambridgeshire have only about 20 marks each.</p>
+
+    <h2>Permit zones</h2>
+    <table>
+      <tr><th scope="row">London</th><td>Barking and Dagenham, Brent, Enfield, Greenwich, Hackney, Hammersmith and Fulham, Hillingdon, Kensington and Chelsea, Lewisham, Merton, Newham, Redbridge, Wandsworth</td></tr>
+      <tr><th scope="row">Elsewhere</th><td>Oxfordshire, Glasgow, Perth, Harlow, Tunbridge Wells</td></tr>
+    </table>
+    <p class="note">A zone is an area, not a free street. The hours are missing for Perth, Harlow and Tunbridge Wells, and for about half of Glasgow's zones.</p>
+
+    <h2>Road by road</h2>
+    <p>One mark per road, from the council's own street list. It says what applies on that road, but not exactly where the bays are.</p>
+    <table>
+      <tr><th scope="row">London</th><td>Barnet, Bexley, Bromley, Croydon, Ealing, Havering, Hounslow, Richmond upon Thames, Tower Hamlets, Waltham Forest</td></tr>
+      <tr><th scope="row">Elsewhere</th><td>Aberdeen, Brighton and Hove, Cardiff, Coventry, Dundee, Leicester, Manchester, Newcastle upon Tyne, Portsmouth</td></tr>
+    </table>
+
+    <h2>Everywhere else</h2>
+    <p>The rest of the UK shows only the street parking people have added to OpenStreetMap, which is often very little.</p>
+    <footer>Updated 17 December 2026. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Basemap by <a href="https://openfreemap.org">OpenFreeMap</a>. Sources and licences are on the app's <a href="https://freeparkingfinder.aden.website/data.html">data page</a>.</footer>
   </main>
 </body>
 </html>
