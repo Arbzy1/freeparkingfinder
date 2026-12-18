@@ -59,9 +59,9 @@ Every London borough is covered in some form. Outside London, the cities and cou
 | Region | Places |
 |---|---|
 | London | Camden, City of London, Haringey, Harrow, Islington, Kingston upon Thames, Lambeth, Southwark, Sutton, Westminster, and Transport for London red routes |
-| South East | All of Surrey, Eastbourne, Hastings, Lewes, Rother, Southampton, Portsmouth, Bracknell Forest |
-| South West | Bristol |
-| East | Cambridge, Fenland, Huntingdonshire, South Cambridgeshire, Norwich, the rest of Norfolk, St Albans, Brentwood |
+| South East | All of Surrey, Eastbourne, Hastings, Lewes, Rother, Southampton, Portsmouth, Bracknell Forest, Folkestone town centre |
+| South West | Bristol, Exeter |
+| East | Cambridge, Fenland, Huntingdonshire, South Cambridgeshire, Norwich, the rest of Norfolk, St Albans, Brentwood, Watford |
 | Midlands | Nottingham, all of Staffordshire outside Stoke-on-Trent, Telford and Wrekin, Wolverhampton, Dudley |
 | North | Leeds, Sheffield, Bradford, Kirklees, York, Harrogate, Blackpool, Cheshire West and Chester, Northumberland |
 | Scotland | Edinburgh, North Ayrshire, Angus |
@@ -84,9 +84,9 @@ One mark per road, from the council's own street list. It says what applies on t
 | Region | Places |
 |---|---|
 | London | Barnet, Bexley, Bromley, Croydon, Ealing, Havering, Hounslow, Richmond upon Thames, Tower Hamlets, Waltham Forest |
-| Elsewhere | Aberdeen, Brighton and Hove, Cardiff, Coventry, Dundee, Leicester, Manchester, Newcastle upon Tyne, Portsmouth |
+| Elsewhere | Aberdeen, Brighton and Hove, Cardiff, Coventry, Dacorum, Dundee, East Hertfordshire, Exeter, Leicester, Luton, Manchester, Newcastle upon Tyne, Portsmouth, Reading, Slough, Thurrock, Watford |
 
-Cardiff and Bromley are only small lists so far.
+Cardiff and Bromley are only small lists so far. Reading, Slough and East Hertfordshire publish no zone hours, so their roads say to check the sign. Luton's are pay zones, free outside the charging hours.
 
 ## How it works
 
