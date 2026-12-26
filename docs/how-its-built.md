@@ -6,35 +6,11 @@ The hard part is the data, not the map. Every council writes its parking rules d
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  subgraph pre [Before each release]
-    SRC["Council sources"] --> PIPE["Data pipeline"] --> TILES["Parking tiles"]
-  end
-  subgraph cf [Cloudflare]
-    FILES["Static files:<br/>app, tiles,<br/>address index"]
-    SRV["Small server:<br/>search, reports,<br/>accounts"]
-    DB[("Storage")]
-  end
-  subgraph device [On your device]
-    BG["Background worker:<br/>what is free"]
-    UI["Map and list"]
-  end
-  TILES --> FILES --> BG --> UI
-  DB --- SRV
-  SRV <--> UI
-```
+<img src="architecture.png" alt="Architecture: council sources go through a data pipeline to become parking tiles before each release. Cloudflare serves those files and runs a small server with storage. On your device, a background worker works out what is free for the map and list, and keeps an offline copy." width="900">
 
 Most of the work is done before a release or on your own device. The parking data is plain files, so it stays quick and cheap to serve. Outside services provide the background map and some searches.
 
 ## The data pipeline
-
-```mermaid
-flowchart LR
-  A[Find] --> B[Read] --> C[Normalise] --> D[Place]
-  D -->|matches| F[Check] --> G[Build] --> H[Watch]
-  D -->|does not match| E[Refuse, and log why]
-```
 
 1. **Find.** Look for what a council publishes: map data, zone pages, lists of streets, or traffic orders. Record the source, its date and its licence. If the terms forbid copying, we stop there.
 2. **Read.** Each format has its own reader. Map data needs converting. Orders are legal text, and some are scans of several hundred pages, so those go through text recognition first.
@@ -63,6 +39,8 @@ Many of the rest are measured from house numbers or buildings that OpenStreetMap
 A traffic order describes a bay like this (a made-up example):
 
 > On the north side of Mill Street, from a point 10 metres east of its junction with Park Road, eastwards for 30 metres. Monday to Saturday, 8am to 6pm, 2 hours, no return within 1 hour.
+
+<img src="kerb-placement.png" alt="From the junction with Park Road, measure 10 metres east along Mill Street, then draw a 30 metre bay on the north kerb" width="600">
 
 1. **Read the sentence.** Pick out the parts: the street, the side, the junction to measure from, the distances, the hours and the limit.
 2. **Find the junction.** Look up both streets in OpenStreetMap and find where they meet. If the name matches two roads and we cannot tell which, stop.

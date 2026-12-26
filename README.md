@@ -32,24 +32,7 @@ Free Parking Finder puts those rules on one map, so you can see where you could 
 
 In a picture:
 
-```mermaid
-flowchart LR
-  subgraph pre [Before each release]
-    SRC["Council sources"] --> PIPE["Data pipeline"] --> TILES["Parking tiles"]
-  end
-  subgraph cf [Cloudflare]
-    FILES["Static files:<br/>app, tiles,<br/>address index"]
-    SRV["Small server:<br/>search, reports,<br/>accounts"]
-    DB[("Storage")]
-  end
-  subgraph device [On your device]
-    BG["Background worker:<br/>what is free"]
-    UI["Map and list"]
-  end
-  TILES --> FILES --> BG --> UI
-  DB --- SRV
-  SRV <--> UI
-```
+<img src="docs/architecture.png" alt="Architecture: council sources go through a data pipeline to become parking tiles before each release. Cloudflare serves those files and runs a small server with storage. On your device, a background worker works out what is free for the map and list, and keeps an offline copy." width="900">
 
 [How it’s built](docs/how-its-built.md) covers the data pipeline, how a written rule becomes a line on the map, and the technology choices.
 
