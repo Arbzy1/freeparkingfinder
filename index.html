@@ -113,11 +113,16 @@
     .arr.up { top: -2.1rem; right: 24%; }
     blockquote { margin: 0.8rem 0; padding: 0.7rem 1rem; border-left: 4px solid var(--accent); background: var(--card); border-radius: 0 10px 10px 0; }
     svg.road { display: block; width: 100%; max-width: 34rem; margin: 1rem auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+    .draw { display: grid; gap: 0.8rem; margin: 1rem 0; }
+    .draw.c1 { max-width: 30rem; margin: 1rem auto; }
+    .draw.c2 { grid-template-columns: 1fr 1fr; }
+    .draw.c3 { grid-template-columns: repeat(3, 1fr); }
+    .draw svg.road { max-width: none; margin: 0; }
     .facts.three { grid-template-columns: repeat(3, 1fr); }
     table.wide th { width: 11rem; }
     td span { display: block; color: var(--muted); font-size: 0.93rem; margin-top: 0.25rem; }
     @media (max-width: 700px) {
-      .arch { grid-template-columns: 1fr; }
+      .arch, .draw.c2, .draw.c3 { grid-template-columns: 1fr; }
       .arch section:last-child .boxes, .facts.three { grid-template-columns: 1fr; }
       .arr.right { right: auto; left: 48%; top: auto; bottom: -2.05rem; transform: rotate(90deg); }
       .arr.up { right: auto; left: 48%; }
@@ -163,6 +168,10 @@
       <li><strong>It says when it is unsure</strong>If the hours are missing or unclear, the app says “check the sign”. It does not guess, and it never colours a street green just because we have no rules for it.</li>
     </ol>
 
+    <div class="draw c1">
+      <svg class="road" data-name="clock" viewBox="0 0 360 170" role="img" aria-label="A bay that charges from 8am to 6pm. Arriving at 7am for two hours is not free, because charging starts at 8am. Arriving at 7pm for two hours is free." font-family="Segoe UI, sans-serif" font-size="13"><text x="20" y="22" text-anchor="start" fill="#1c1915" font-weight="650" font-size="13">A bay that charges 8am to 6pm</text><rect x="20" y="34" width="107" height="22" fill="#1f7a37"/><rect x="127" y="34" width="133" height="22" fill="#f59e0b"/><rect x="260" y="34" width="80" height="22" fill="#1f7a37"/><text x="20.0" y="72" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="11">12am</text><text x="126.66666666666667" y="72" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="11">8am</text><text x="260.0" y="72" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="11">6pm</text><text x="340.0" y="72" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="11">12am</text><rect x="113" y="92" width="27" height="12" rx="6" fill="#b42318"/><text x="148.0" y="103" text-anchor="start" fill="#b42318" font-weight="650" font-size="12">7am, 2 hours: not free</text><rect x="273" y="122" width="27" height="12" rx="6" fill="#1f7a37"/><text x="265.33333333333337" y="133" text-anchor="end" fill="#1f7a37" font-weight="650" font-size="12">7pm, 2 hours: free</text><text x="20" y="160" text-anchor="start" fill="#5c5348" font-weight="400" font-size="11.5">Your whole stay has to fit, not just the moment you arrive.</text></svg>
+    </div>
+
     <h2>What you can do with it</h2>
     <ul>
       <li>Search an address, postcode, street or town</li>
@@ -179,6 +188,18 @@
     </div>
 
     <h2>How to read the map</h2>
+    <p>A line is an exact bay. A dot is somewhere on that street.</p>
+    <div class="draw c2">
+      <svg class="road" data-name="exact" viewBox="0 0 360 190" role="img" aria-label="Exact bay known: a green line covers just the length of kerb where the bay is" font-family="Segoe UI, sans-serif" font-size="13"><rect x="0" y="73" width="360" height="44" fill="#e4dccf"/><rect x="36" y="0" width="40" height="190" fill="#e4dccf"/><path d="M0 95H360" stroke="#fffdf8" stroke-width="2" stroke-dasharray="8 6"/><path d="M56 0V190" stroke="#fffdf8" stroke-width="2" stroke-dasharray="8 6"/><text x="350" y="112" text-anchor="end" fill="#5c5348" font-size="12">Mill Street</text><path d="M130 77H250" stroke="#1f7a37" stroke-width="8"/><text x="190" y="58" text-anchor="middle" fill="#1c1915" font-weight="650" font-size="13">The bay is exactly here</text><text x="190" y="160" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="13">A line. You can drive straight to it.</text></svg>
+      <svg class="road" data-name="street-only" viewBox="0 0 360 190" role="img" aria-label="Only the street known: one green dot in the middle of the road, with question marks along both kerbs" font-family="Segoe UI, sans-serif" font-size="13"><rect x="0" y="73" width="360" height="44" fill="#e4dccf"/><rect x="36" y="0" width="40" height="190" fill="#e4dccf"/><path d="M0 95H360" stroke="#fffdf8" stroke-width="2" stroke-dasharray="8 6"/><path d="M56 0V190" stroke="#fffdf8" stroke-width="2" stroke-dasharray="8 6"/><text x="350" y="112" text-anchor="end" fill="#5c5348" font-size="12">Mill Street</text><circle cx="205" cy="95" r="9" fill="#1f7a37" stroke="#fffdf8" stroke-width="2"/><text x="110" y="66" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="13">?</text><text x="110" y="134" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="13">?</text><text x="160" y="66" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="13">?</text><text x="160" y="134" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="13">?</text><text x="250" y="66" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="13">?</text><text x="250" y="134" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="13">?</text><text x="310" y="66" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="13">?</text><text x="310" y="134" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="13">?</text><text x="205" y="42" text-anchor="middle" fill="#1c1915" font-weight="650" font-size="13">Somewhere on this street</text><text x="205" y="166" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="13">A dot. Look for the marked bay.</text></svg>
+    </div>
+    <p>The colour says whether it is free at the time you picked.</p>
+    <div class="draw c2">
+      <svg class="road" data-name="c-line" viewBox="0 0 360 110" role="img" aria-label="A green line on the kerb: free now, exactly here" font-family="Segoe UI, sans-serif" font-size="13"><rect x="0" y="44" width="360" height="44" fill="#e4dccf"/><path d="M0 66H360" stroke="#fffdf8" stroke-width="2" stroke-dasharray="8 6"/><path d="M90 48H270" stroke="#1f7a37" stroke-width="8"/><text x="180" y="30" text-anchor="middle" fill="#1c1915" font-weight="650" font-size="13">Free now, exactly here</text></svg>
+      <svg class="road" data-name="c-green" viewBox="0 0 360 110" role="img" aria-label="A green dot on the road: free now, find a marked bay" font-family="Segoe UI, sans-serif" font-size="13"><rect x="0" y="44" width="360" height="44" fill="#e4dccf"/><path d="M0 66H360" stroke="#fffdf8" stroke-width="2" stroke-dasharray="8 6"/><circle cx="180" cy="66" r="9" fill="#1f7a37" stroke="#fffdf8" stroke-width="2"/><text x="180" y="30" text-anchor="middle" fill="#1c1915" font-weight="650" font-size="13">Free now, find a marked bay</text></svg>
+      <svg class="road" data-name="c-amber" viewBox="0 0 360 110" role="img" aria-label="An amber dot on the road: not free yet, free later" font-family="Segoe UI, sans-serif" font-size="13"><rect x="0" y="44" width="360" height="44" fill="#e4dccf"/><path d="M0 66H360" stroke="#fffdf8" stroke-width="2" stroke-dasharray="8 6"/><circle cx="180" cy="66" r="9" fill="#f59e0b" stroke="#fffdf8" stroke-width="2"/><text x="180" y="30" text-anchor="middle" fill="#1c1915" font-weight="650" font-size="13">Not free yet, free later</text></svg>
+      <svg class="road" data-name="c-ring" viewBox="0 0 360 110" role="img" aria-label="An orange ring on the road: hours not known, check the sign" font-family="Segoe UI, sans-serif" font-size="13"><rect x="0" y="44" width="360" height="44" fill="#e4dccf"/><path d="M0 66H360" stroke="#fffdf8" stroke-width="2" stroke-dasharray="8 6"/><circle cx="180" cy="66" r="9" fill="#fffdf8" stroke="#ea580c" stroke-width="4"/><text x="180" y="30" text-anchor="middle" fill="#1c1915" font-weight="650" font-size="13">Hours not known, check the sign</text></svg>
+    </div>
     <table>
       <tr><th scope="row"><span class="key line" style="background:#1f7a37"></span>Green line</th><td>The bay is here, and it is free at the time you chose.</td></tr>
       <tr><th scope="row"><span class="key " style="background:#1f7a37"></span>Green dot</th><td>The zone on this road is off, so its permit or pay bays are free. Look for a marked bay.</td></tr>
@@ -193,6 +214,9 @@
     </figure>
 
     <h2>What it cannot tell you</h2>
+    <div class="draw c1">
+      <svg class="road" data-name="blank" viewBox="0 0 360 190" role="img" aria-label="Two streets. One has a green line and is marked free. The other has nothing on it and is marked: blank does not mean free." font-family="Segoe UI, sans-serif" font-size="13"><rect x="0" y="36" width="360" height="44" fill="#e4dccf"/><path d="M0 58H360" stroke="#fffdf8" stroke-width="2" stroke-dasharray="8 6"/><path d="M110 40H250" stroke="#1f7a37" stroke-width="8"/><text x="14" y="24" text-anchor="start" fill="#1c1915" font-weight="650" font-size="13">We have the rules</text><rect x="0" y="120" width="360" height="44" fill="#e4dccf"/><path d="M0 142H360" stroke="#fffdf8" stroke-width="2" stroke-dasharray="8 6"/><text x="14" y="108" text-anchor="start" fill="#1c1915" font-weight="650" font-size="13">We have nothing</text><text x="180" y="147" text-anchor="middle" fill="#b42318" font-weight="650" font-size="13">blank does not mean free</text></svg>
+    </div>
     <ul>
       <li>It is not live. It shows what the rules say, not whether a space is empty.</li>
       <li>Rules change. A council can change a sign before its published record catches up.</li>

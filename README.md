@@ -32,9 +32,13 @@ Free Parking Finder puts those rules on one map, so you can see where you could 
 
 In a picture:
 
-<img src="docs/architecture.png" alt="Architecture: council sources go through a data pipeline to become parking tiles before each release. Cloudflare serves those files and runs a small server with storage. On your device, a background worker works out what is free for the map and list, and keeps an offline copy." width="900">
+<img src="docs/architecture.png" alt="Architecture: council rules go through a data pipeline to become map data before each release. Cloudflare serves it and runs a small server with storage. On your device, a background worker works out what is free for the map and list, and keeps an offline copy." width="900">
 
 [How it’s built](docs/how-its-built.md) covers the data pipeline, how a written rule becomes a line on the map, and the technology choices.
+
+<p align="center">
+<img src="docs/d-clock.png" alt="A bay that charges from 8am to 6pm. Arriving at 7am for two hours is not free, because charging starts at 8am. Arriving at 7pm for two hours is free." width="500">
+</p>
 
 ## What you can do with it
 
@@ -56,6 +60,22 @@ That is the short list. See [every feature](docs/features.md).
 
 ## How to read the map
 
+A line is an exact bay. A dot is somewhere on that street.
+
+<p align="center">
+<img src="docs/d-exact.png" alt="Exact bay known: a green line covers just the length of kerb where the bay is" width="400">
+<img src="docs/d-street-only.png" alt="Only the street known: one green dot in the middle of the road, with question marks along both kerbs" width="400">
+</p>
+
+The colour says whether it is free at the time you picked.
+
+<p align="center">
+<img src="docs/d-c-line.png" alt="A green line on the kerb: free now, exactly here" width="400">
+<img src="docs/d-c-green.png" alt="A green dot on the road: free now, find a marked bay" width="400">
+<img src="docs/d-c-amber.png" alt="An amber dot on the road: not free yet, free later" width="400">
+<img src="docs/d-c-ring.png" alt="An orange ring on the road: hours not known, check the sign" width="400">
+</p>
+
 | On the map | What it means |
 |---|---|
 | Green line | The bay is here, and it is free at the time you chose. |
@@ -72,6 +92,10 @@ That is the short list. See [every feature](docs/features.md).
 </div>
 
 ## What it cannot tell you
+
+<p align="center">
+<img src="docs/d-blank.png" alt="Two streets. One has a green line and is marked free. The other has nothing on it and is marked: blank does not mean free." width="500">
+</p>
 
 - It is not live. It shows what the rules say, not whether a space is empty.
 - Rules change. A council can change a sign before its published record catches up.

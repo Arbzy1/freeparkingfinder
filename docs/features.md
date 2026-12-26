@@ -4,7 +4,7 @@ Everything in the live app today. [Try it on the map](https://freeparkingfinder.
 
 ## Finding a space
 
-- **Search.** Type an address, postcode, street, town or village. It searches our own index of 873,000 streets and 5.2 million house numbers.
+- **Search.** Type an address, postcode, street, town or village. It knows 873,000 streets and 5.2 million house numbers.
 - **Near me and drop a pin.** Use your location, or put a pin anywhere on the map and drag it.
 - **Four ways to sort.** Closest, fits your stay, longest free, or cheapest where the council publishes prices.
 - **Search radius.** From a quarter of a mile to a mile and a half.
@@ -23,6 +23,13 @@ Everything in the live app today. [Try it on the map](https://freeparkingfinder.
 - **Blue Badge rules.** Says what a badge allows on that kerb, using the rules for that part of the UK.
 - **Warnings that matter.** Free bays that need a parking disc, seasonal hours, match days, pavement parking, and clean air or low emission zones nearby.
 - **Suspended bays.** Checked for Camden, which publishes them.
+
+**The same zone, five hours apart**
+
+<p align="center">
+<img src="d-zone-on.png" alt="At 2pm the zone is on, so every road in it has an amber dot" width="400">
+<img src="d-zone-off.png" alt="At 7pm the zone is off, so every road in it has a green dot" width="400">
+</p>
 
 <img src="bay-card.png" alt="A permit bay on Nightingale Road, Islington. Its card shows a 24-hour timeline, the hours for each day, and that it is free until Wednesday 8:30am." width="900">
 

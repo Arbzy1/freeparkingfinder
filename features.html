@@ -113,11 +113,16 @@
     .arr.up { top: -2.1rem; right: 24%; }
     blockquote { margin: 0.8rem 0; padding: 0.7rem 1rem; border-left: 4px solid var(--accent); background: var(--card); border-radius: 0 10px 10px 0; }
     svg.road { display: block; width: 100%; max-width: 34rem; margin: 1rem auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+    .draw { display: grid; gap: 0.8rem; margin: 1rem 0; }
+    .draw.c1 { max-width: 30rem; margin: 1rem auto; }
+    .draw.c2 { grid-template-columns: 1fr 1fr; }
+    .draw.c3 { grid-template-columns: repeat(3, 1fr); }
+    .draw svg.road { max-width: none; margin: 0; }
     .facts.three { grid-template-columns: repeat(3, 1fr); }
     table.wide th { width: 11rem; }
     td span { display: block; color: var(--muted); font-size: 0.93rem; margin-top: 0.25rem; }
     @media (max-width: 700px) {
-      .arch { grid-template-columns: 1fr; }
+      .arch, .draw.c2, .draw.c3 { grid-template-columns: 1fr; }
       .arch section:last-child .boxes, .facts.three { grid-template-columns: 1fr; }
       .arr.right { right: auto; left: 48%; top: auto; bottom: -2.05rem; transform: rotate(90deg); }
       .arr.up { right: auto; left: 48%; }
@@ -141,7 +146,7 @@
 
     <h2>Finding a space</h2>
     <dl class="list">
-      <div><dt>Search</dt><dd>Type an address, postcode, street, town or village. It searches our own index of 873,000 streets and 5.2 million house numbers.</dd></div>
+      <div><dt>Search</dt><dd>Type an address, postcode, street, town or village. It knows 873,000 streets and 5.2 million house numbers.</dd></div>
       <div><dt>Near me and drop a pin</dt><dd>Use your location, or put a pin anywhere on the map and drag it.</dd></div>
       <div><dt>Four ways to sort</dt><dd>Closest, fits your stay, longest free, or cheapest where the council publishes prices.</dd></div>
       <div><dt>Search radius</dt><dd>From a quarter of a mile to a mile and a half.</dd></div>
@@ -162,6 +167,12 @@
       <div><dt>Warnings that matter</dt><dd>Free bays that need a parking disc, seasonal hours, match days, pavement parking, and clean air or low emission zones nearby.</dd></div>
       <div><dt>Suspended bays</dt><dd>Checked for Camden, which publishes them.</dd></div>
     </dl>
+
+    <h3>The same zone, five hours apart</h3>
+    <div class="draw c2">
+      <svg class="road" data-name="zone-on" viewBox="0 0 360 194" role="img" aria-label="At 2pm the zone is on, so every road in it has an amber dot" font-family="Segoe UI, sans-serif" font-size="13"><g fill="#e4dccf"><rect x="0" y="62" width="360" height="22"/><rect x="0" y="118" width="360" height="22"/><rect x="170" y="36" width="22" height="130"/></g><path d="M40 44H320V158H40Z" fill="none" stroke="#7e3fb0" stroke-width="3" stroke-dasharray="8 5"/><circle cx="100" cy="73" r="9" fill="#f59e0b" stroke="#fffdf8" stroke-width="2"/><circle cx="262" cy="73" r="9" fill="#f59e0b" stroke="#fffdf8" stroke-width="2"/><circle cx="100" cy="129" r="9" fill="#f59e0b" stroke="#fffdf8" stroke-width="2"/><circle cx="262" cy="129" r="9" fill="#f59e0b" stroke="#fffdf8" stroke-width="2"/><text x="180" y="24" text-anchor="middle" fill="#1c1915" font-weight="650" font-size="13">2pm: the zone is on</text><text x="180" y="184" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="13">Permits or charges apply</text></svg>
+      <svg class="road" data-name="zone-off" viewBox="0 0 360 194" role="img" aria-label="At 7pm the zone is off, so every road in it has a green dot" font-family="Segoe UI, sans-serif" font-size="13"><g fill="#e4dccf"><rect x="0" y="62" width="360" height="22"/><rect x="0" y="118" width="360" height="22"/><rect x="170" y="36" width="22" height="130"/></g><path d="M40 44H320V158H40Z" fill="none" stroke="#7e3fb0" stroke-width="3" stroke-dasharray="8 5"/><circle cx="100" cy="73" r="9" fill="#1f7a37" stroke="#fffdf8" stroke-width="2"/><circle cx="262" cy="73" r="9" fill="#1f7a37" stroke="#fffdf8" stroke-width="2"/><circle cx="100" cy="129" r="9" fill="#1f7a37" stroke="#fffdf8" stroke-width="2"/><circle cx="262" cy="129" r="9" fill="#1f7a37" stroke="#fffdf8" stroke-width="2"/><text x="180" y="24" text-anchor="middle" fill="#1c1915" font-weight="650" font-size="13">7pm: the zone is off</text><text x="180" y="184" text-anchor="middle" fill="#5c5348" font-weight="400" font-size="13">Its bays are free</text></svg>
+    </div>
 
     <figure>
       <img class="shot" src="docs/bay-card.png" width="1440" height="900" alt="A permit bay on Nightingale Road, Islington. Its card shows a 24-hour timeline, the hours for each day, and that it is free until Wednesday 8:30am.">
