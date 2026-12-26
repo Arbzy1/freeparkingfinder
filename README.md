@@ -1,17 +1,10 @@
-
 <div align="center">
 
-# Free parking finder
+# Free Parking Finder
 
-**Where you can park for free, from the council's own published rules.**
+**A free map of where you can park for free on UK streets, built from councils’ own published rules.**
 
-Search any place in the UK, pick a day and time, and see the bays that are free then.
-
-[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white)](https://freeparkingfinder.aden.website)
-[![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev)
-[![MapLibre](https://img.shields.io/badge/MapLibre-GL-2d5a9e?logo=maplibre&logoColor=white)](https://maplibre.org)
-
-[**Open the map**](https://freeparkingfinder.aden.website) · [Areas covered](https://arbzy1.github.io/freeparkingfinder/)
+[**Open the map**](https://freeparkingfinder.aden.website) · [What it is and how it works](https://arbzy1.github.io/freeparkingfinder/)
 
 <img src="docs/islington-kerb-bays.png" alt="Islington on a Sunday afternoon: green lines mark each bay that is free, with the time it stops being free" width="900">
 
@@ -21,52 +14,80 @@ Search any place in the UK, pick a day and time, and see the bays that are free 
 
 > The sign at the kerb wins. A blank road is not free parking. It means we have no data for it.
 
-This repository is the public page for the project. The app's source is kept in a private repository.
+This repository is the public page for the project. The app's source code is kept private.
 
-## What it does
+## What it is for
 
-- **Search** a place or postcode, drop a pin, or use your location.
-- **Plan ahead.** Choose the day, the time and how long you want to stay. Bank holidays follow the part of the UK you are in.
-- **See when it stops being free.** Each bay shows its hours, its stay limit and, where the council publishes them, its prices.
-- **Set a timer** for when you need to move the car.
-- **Works on a phone**, and opens offline with the areas you have already viewed.
+Free street parking is often there, but hard to find. The rules are spread over hundreds of council websites and documents, and the signs only help once you are already on the street.
+
+Free Parking Finder puts those rules on one map, so you can see where you could park for free before you set off. It is for anyone driving somewhere they do not know well: visiting family, going to an appointment, or working in a new part of town.
+
+## How it works
+
+1. **We collect the rules.** Councils publish their parking rules in many forms: maps, lists of streets, and legal documents called traffic orders, some hundreds of pages long. We read those, and keep a note of where each rule came from and when.
+2. **We put them on the map.** If a rule says exactly where a bay starts and ends, it becomes a line on that kerb. If the council only names the street, it becomes one dot on that street. If only the zone is known, it is drawn as an area.
+3. **You search.** Type an address, postcode, street or town, or use your location. The app loads only the rules near you.
+4. **It checks the clock.** It compares each bay’s hours with the day and time you picked and how long you want to stay, including bank holidays. The colour is the answer.
+5. **It says when it is unsure.** If the hours are missing or unclear, the app says “check the sign”. It does not guess, and it never colours a street green just because we have no rules for it.
+
+## What you can do with it
+
+- Search an address, postcode, street or town
+- Pick a day, a time and how long you want to stay
+- See when each bay stops being free, its time limit, and its price where the council publishes one
+- Choose a permit zone to see its hours and outline
+- Set a timer for moving the car
+- Use it on a phone or a computer, with no account
+
+<div align="center">
+<img src="docs/islington-phone.png" alt="The app on a phone in Islington, with the nearest free bay listed under the map" width="280">
+<img src="docs/bow-phone.png" alt="The app on a phone in Bow, with green dots on roads whose permit zone has ended for the day" width="280">
+
+<sub>Left: Islington, Sunday 1pm. Right: Bow, Tuesday 7pm, after the permit zones end.</sub>
+</div>
 
 ## How to read the map
 
 | On the map | What it means |
 |---|---|
-| Solid green line | We know the exact bay, and it is free at the time you chose |
-| Solid green dot | The road's permit zone is off for your whole stay. Look for a marked bay on that road |
-| Open green ring | The council's traffic order lists no restriction on part of the road. Orders can be a few years old, so check for newer signs |
-| Amber dot | The zone is probably off, but its hours are not confirmed or they vary |
-| Orange ring | The zone is on, or we do not have its hours |
-| Purple shape | A controlled parking zone. It is an area, not a free street |
-
-A line always means "the bay is here". A dot or ring always means "somewhere on this road".
+| Green line | The bay is here, and it is free at the time you chose. |
+| Green dot | The zone on this road is off, so its permit or pay bays are free. Look for a marked bay. |
+| Amber dot | Permits or charges apply now. It is free later. |
+| Orange ring | We do not know the hours, or could not confirm them. Check the sign. |
+| Green ring | The council’s order lists no restriction on part of the road. Check for newer signs. |
+| Purple outline | A permit zone, with its hours. It is an area, not a free street. |
 
 <div align="center">
-<img src="docs/bow-free-roads.png" alt="Bow on a Tuesday at 7pm: green dots mark roads whose permit zone has ended for the day" width="900">
+<img src="docs/leyton-permit-zones.png" alt="Leyton on a Tuesday evening, with each permit zone outlined and labelled with its hours" width="900">
 
-<sub>Bow, Tuesday 7pm. Green dots are roads whose permit zone has finished for the day.</sub>
+<sub>Leyton, Tuesday 7pm. Each permit zone shows its hours. The rings mean some streets here may keep other times.</sub>
 </div>
 
-## Areas
+## What it cannot tell you
 
-Every London borough is covered in some form. Outside London, the cities and counties below have council data. Everywhere else in the UK shows only what people have added to OpenStreetMap, which is often very little.
+- It is not live. It shows what the rules say, not whether a space is empty.
+- Rules change. A council can change a sign before its published record catches up.
+- A blank road is not free parking. It means we have no data for it.
+- The sign at the kerb always wins.
+
+## Areas covered
+
+The map holds about 418,000 bays and yellow lines, 12,000 roads with one dot each, and 2,300 permit zones and parking areas (26 December 2026). The map is live and still being built. New areas are added as councils’ rules are found and checked. Outside the places below, it shows only the street parking that volunteers have added to OpenStreetMap, which is often very little.
 
 ### Exact bays or yellow lines
 
 | Region | Places |
 |---|---|
-| London | Camden, City of London, Haringey, Harrow, Islington, Kingston upon Thames, Lambeth, Southwark, Sutton, Westminster, and Transport for London red routes |
-| South East | All of Surrey, Eastbourne, Hastings, Lewes, Rother, Southampton, Portsmouth, Bracknell Forest, Folkestone town centre |
-| South West | Bristol, Exeter |
+| London | Camden, City of London, Haringey, Harrow, Islington, Kingston upon Thames, Lambeth, Southwark, Sutton, Westminster, part of Hounslow, and Transport for London red routes |
+| South East | All of Surrey, Eastbourne, Hastings, Lewes, Rother, Southampton, Portsmouth, Bracknell Forest, Folkestone town centre, Canterbury, Herne Bay, Whitstable and the villages near them |
+| South West | Bristol, Exeter, about 200 other Devon towns and villages, and Torbay |
 | East | Cambridge, Fenland, Huntingdonshire, South Cambridgeshire, Norwich, the rest of Norfolk, St Albans, Brentwood, Watford |
-| Midlands | Nottingham, all of Staffordshire outside Stoke-on-Trent, Telford and Wrekin, Wolverhampton, Dudley |
-| North | Leeds, Sheffield, Bradford, Kirklees, York, Harrogate, Blackpool, Cheshire West and Chester, Northumberland |
+| Midlands | Nottingham, Nottinghamshire, all of Staffordshire outside Stoke-on-Trent, Telford and Wrekin, Wolverhampton, Dudley |
+| Yorkshire and North East | Leeds, Sheffield, Bradford, Kirklees, York, Harrogate, Doncaster, Middlesbrough, Darlington, North Tyneside, Northumberland |
+| North West | Blackpool, Cheshire West and Chester, Warrington, Carlisle, Workington, Whitehaven, Barrow, Penrith, Maryport, Cockermouth and other Cumbrian towns, and some free bays in Blackburn |
 | Scotland | Edinburgh, North Ayrshire, Angus |
 
-Some of these are only partly complete. Camden, the City of London and Westminster have bays but no yellow lines. York has yellow lines but no bays. Bay hours are often missing in Edinburgh, Nottingham, Bradford and Wolverhampton, and most line hours are missing in Dudley and Angus. Chelmsford and East Cambridgeshire have only about 20 marks each.
+Some of these are only partly complete. Camden, the City of London and Westminster have bays but no yellow lines. York has yellow lines but no bays. Bay hours are often missing in Edinburgh, Nottingham, Bradford and Wolverhampton, and most line hours are missing in Dudley and Angus. In towns read from traffic orders, some streets are missing because the order’s wording could not be placed safely.
 
 ### Permit zones
 
@@ -75,44 +96,19 @@ Some of these are only partly complete. Camden, the City of London and Westminst
 | London | Barking and Dagenham, Brent, Enfield, Greenwich, Hackney, Hammersmith and Fulham, Hillingdon, Kensington and Chelsea, Lewisham, Merton, Newham, Redbridge, Wandsworth |
 | Elsewhere | Oxfordshire, Glasgow, Perth, Harlow, Tunbridge Wells |
 
-Hammersmith and Fulham, Kensington and Chelsea, Merton, Newham and Wandsworth also have each street's zone hours. The hours are missing for Perth, Harlow and Tunbridge Wells, and for about half of Glasgow's zones.
+A zone is an area, not a free street. The hours are missing for Perth, Harlow and Tunbridge Wells, and for about half of Glasgow’s zones.
 
 ### Road by road
-
-One mark per road, from the council's own street list. It says what applies on that road, but not exactly where the bays are.
 
 | Region | Places |
 |---|---|
 | London | Barnet, Bexley, Bromley, Croydon, Ealing, Havering, Hounslow, Richmond upon Thames, Tower Hamlets, Waltham Forest |
-| Elsewhere | Aberdeen, Brighton and Hove, Cardiff, Coventry, Dacorum, Dundee, East Hertfordshire, Exeter, Leicester, Luton, Manchester, Newcastle upon Tyne, Portsmouth, Reading, Slough, Thurrock, Watford |
+| South and East | Bedford, Brighton and Hove, Dacorum, Dover, East Hertfordshire, East Suffolk, Isle of Wight, Luton, Milton Keynes, North Hertfordshire, Portsmouth, Reading, Slough, Stevenage, Thurrock, Watford, Welwyn Hatfield, Windsor and Maidenhead |
+| Midlands | Birmingham, Coventry, Derby, Derbyshire, Leicester, Lincolnshire towns, Stoke-on-Trent |
+| North | Bolton, Hartlepool, Liverpool, Manchester, Newcastle upon Tyne, Wigan |
+| Scotland and Wales | Aberdeen, Dundee, East Lothian, Inverclyde, Cardiff |
 
-Cardiff and Bromley are only small lists so far. Reading, Slough and East Hertfordshire publish no zone hours, so their roads say to check the sign. Luton's are pay zones, free outside the charging hours.
-
-## How it works
-
-```mermaid
-flowchart LR
-  subgraph Browser
-    UI[React app<br/>MapLibre GL]
-    PW[Web Worker<br/>works out what is free]
-  end
-  subgraph Cloudflare
-    W[Worker]
-    F[Parking files]
-  end
-  UI --> PW
-  PW --> F
-  UI --> W
-  W --> S[Place search and<br/>live car parks]
-```
-
-The browser loads only the parking files near you, and works out what is free from the hours the council published. If the hours are missing or cannot be read, the app says so and does not guess.
-
-| Layer | Tech |
-|---|---|
-| Site | [Cloudflare Workers](https://developers.cloudflare.com/workers/) |
-| App | React, Vite, MapLibre GL |
-| Map | [OpenFreeMap](https://openfreemap.org), OpenStreetMap data |
+A dot says what applies on that road, but not exactly where the bays are. Reading, Slough, Bolton, East Hertfordshire, and nearly all of Windsor and Maidenhead have no published hours, so their roads say to check the sign. Birmingham, Cardiff and Dover are only partly covered.
 
 ## Found a mistake?
 
@@ -120,4 +116,4 @@ The browser loads only the parking files near you, and works out what is free fr
 
 ## Credits
 
-Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Basemap by [OpenFreeMap](https://openfreemap.org). Parking rules come from the councils named above, Transport for London and OpenStreetMap. Sources and licences are on the app's [data page](https://freeparkingfinder.aden.website/data.html).
+Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Basemap by [OpenFreeMap](https://openfreemap.org). Parking rules come from the councils named above, Transport for London and OpenStreetMap. Every source and licence is on the app's [data page](https://freeparkingfinder.aden.website/data.html).
