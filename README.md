@@ -146,6 +146,10 @@ A dot says what applies on that road, but not exactly where the bays are. Readin
 
 [Open an issue](https://github.com/Arbzy1/freeparkingfinder/issues) with the street and what the sign says.
 
+## Copying
+
+© 2026 Free Parking Finder. The app, its design and its map data may not be copied without permission: see the [terms](https://freeparkingfinder.aden.website/terms.html). Open data keeps its own licence.
+
 ## Credits
 
 Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Basemap by [OpenFreeMap](https://openfreemap.org). Parking rules come from the councils named above, Transport for London and OpenStreetMap. Every source and licence is on the app's [data page](https://freeparkingfinder.aden.website/data.html).
