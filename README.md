@@ -108,7 +108,7 @@ A zone is an area, not a free street. The hours are missing for Perth, Harlow an
 | North | Bolton, Hartlepool, Liverpool, Manchester, Newcastle upon Tyne, Wigan |
 | Scotland and Wales | Aberdeen, Dundee, East Lothian, Inverclyde, Cardiff |
 
-A dot says what applies on that road, but not exactly where the bays are. Reading, Slough, Bolton, East Hertfordshire, and nearly all of Windsor and Maidenhead have no published hours, so their roads say to check the sign. Birmingham, Cardiff and Dover are only partly covered.
+A dot says what applies on that road, but not exactly where the bays are. Reading, Slough, Bolton, East Hertfordshire, and nearly all of Windsor and Maidenhead have no published hours, so their roads say to check the sign. Cardiff and Dover are only partly covered. Birmingham has 232 streets, mostly in the city centre, Jewellery Quarter, Digbeth and Ladywood. We know each street’s zone and hours there, but not that every street has a bay.
 
 ## Found a mistake?
 
