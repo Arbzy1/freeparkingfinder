@@ -7,26 +7,22 @@ The hard part is the data, not the map. Every council writes its parking rules d
 ## Architecture
 
 ```mermaid
-flowchart TB
-  subgraph device [On your device]
-    UI["Map and list<br/>React, MapLibre"]
-    BG["Background worker<br/>works out what is free"]
-    OFF["Offline copy"]
-    UI --- BG
-    BG --- OFF
+flowchart LR
+  subgraph pre [Before each release]
+    SRC["Council sources"] --> PIPE["Data pipeline"] --> TILES["Parking tiles"]
   end
   subgraph cf [Cloudflare]
-    FILES["Static files<br/>app, parking tiles, address index"]
-    SRV["Small server<br/>search, sign reports, accounts"]
-    DB[("Storage<br/>reports, photos, saved places")]
-    SRV --- DB
+    FILES["Static files:<br/>app, tiles,<br/>address index"]
+    SRV["Small server:<br/>search, reports,<br/>accounts"]
+    DB[("Storage")]
   end
-  subgraph pre [Before each release]
-    SRC["Council sources<br/>maps, lists, traffic orders"] --> PIPE["Data pipeline<br/>read, place, check"] --> TILES["Parking tiles"]
+  subgraph device [On your device]
+    BG["Background worker:<br/>what is free"]
+    UI["Map and list"]
   end
-  TILES --> FILES
-  FILES --> BG
-  UI <--> SRV
+  TILES --> FILES --> BG --> UI
+  DB --- SRV
+  SRV <--> UI
 ```
 
 Most of the work is done before a release or on your own device. The parking data is plain files, so it stays quick and cheap to serve. Outside services provide the background map and some searches.
