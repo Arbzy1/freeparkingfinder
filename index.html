@@ -89,10 +89,50 @@
     .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 34rem; margin: 1.6rem auto 0; }
     .phones figure { margin: 0; }
     @media (max-width: 700px) { .facts { grid-template-columns: 1fr 1fr; } th { width: 7rem; } }
+  
+    /* page 3 */
+    nav.pages { display: flex; gap: 1.1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.8rem; font-weight: 650; }
+    nav.pages a { color: var(--accent); }
+    nav.pages a[aria-current] { color: var(--ink); text-decoration: none; }
+    h3 { font-size: 1.05rem; margin: 1.6rem 0 0.5rem; }
+    dl.list { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0.3rem 1rem; }
+    dl.list div { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+    dl.list div:first-child { border-top: 0; }
+    dl.list dt { font-weight: 650; }
+    dl.list dd { margin: 0; }
+    .arch { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; }
+    .arch section { border: 2px solid var(--line); border-radius: 14px; padding: 0.2rem 0.9rem 0.9rem; position: relative; }
+    .arch section:last-child { grid-column: 1 / -1; }
+    .arch section:last-child .boxes { grid-template-columns: repeat(3, 1fr); }
+    .arch h3 { margin: 0.7rem 0 0.6rem; }
+    .boxes { display: grid; gap: 0.6rem; }
+    .box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.55rem 0.7rem; font-size: 0.95rem; line-height: 1.4; }
+    .box b { display: block; }
+    .arr { position: absolute; color: var(--accent); font-weight: 700; font-size: 1.6rem; line-height: 1; }
+    .arr.right { right: -2.05rem; top: 45%; }
+    .arr.up { top: -2.1rem; right: 24%; }
+    blockquote { margin: 0.8rem 0; padding: 0.7rem 1rem; border-left: 4px solid var(--accent); background: var(--card); border-radius: 0 10px 10px 0; }
+    svg.road { display: block; width: 100%; max-width: 34rem; margin: 1rem auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+    .facts.three { grid-template-columns: repeat(3, 1fr); }
+    table.wide th { width: 11rem; }
+    td span { display: block; color: var(--muted); font-size: 0.93rem; margin-top: 0.25rem; }
+    @media (max-width: 700px) {
+      .arch { grid-template-columns: 1fr; }
+      .arch section:last-child .boxes, .facts.three { grid-template-columns: 1fr; }
+      .arr.right { right: auto; left: 48%; top: auto; bottom: -2.05rem; transform: rotate(90deg); }
+      .arr.up { right: auto; left: 48%; }
+      table.wide th, table.wide td { display: block; width: auto; }
+      table.wide td { border-top: 0; padding-top: 0; }
+    }
   </style>
 </head>
 <body>
   <main>
+    <nav class="pages" aria-label="Pages">
+      <a href="./" aria-current="page">Overview</a>
+      <a href="features.html">Features</a>
+      <a href="how-its-built.html">How it’s built</a>
+    </nav>
     <header>
       <h1>Free Parking Finder</h1>
       <p class="lead">A free map of where you can park for free on UK streets, built from councils’ own published rules.</p>
@@ -132,6 +172,7 @@
       <li>Set a timer for moving the car</li>
       <li>Use it on a phone or a computer, with no account</li>
     </ul>
+    <p><a href="features.html">See every feature</a>, or read <a href="how-its-built.html">how it’s built</a>.</p>
     <div class="phones">
       <figure><img class="shot" src="docs/islington-phone.png" width="780" height="1688" alt="The app on a phone in Islington, with the nearest free bay listed under the map"><figcaption>Islington, Sunday 1pm.</figcaption></figure>
       <figure><img class="shot" src="docs/bow-phone.png" width="780" height="1688" alt="The app on a phone in Bow, with green dots on roads whose permit zone has ended for the day"><figcaption>Bow, Tuesday 7pm, after the permit zones end.</figcaption></figure>

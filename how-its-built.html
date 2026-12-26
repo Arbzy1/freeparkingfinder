@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Parking Finder: how it’s built</title>
+  <meta name="description" content="The architecture, data pipeline and technology choices behind Free Parking Finder, and how written parking rules become lines on a map.">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c1915;
+      --muted: #5c5348;
+      --paper: #f6f3ec;
+      --card: #fffdf8;
+      --line: #e4dccf;
+      --accent: #8a3d12;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 17px/1.5 "Segoe UI", sans-serif;
+    }
+    main { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    header { text-align: center; }
+    h1 { font-size: 2.4rem; line-height: 1.1; margin: 0 0 0.6rem; }
+    h2 { font-size: 1.25rem; margin: 2.2rem 0 0.6rem; }
+    .lead { color: var(--muted); font-size: 1.15rem; margin: 0 auto 1.2rem; max-width: 36rem; }
+    .actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.4rem; }
+    a.button, a.text {
+      text-decoration: none;
+    }
+    a.button {
+      background: var(--accent);
+      color: white;
+      border-radius: 999px;
+      padding: 0.55rem 1rem;
+      font-weight: 650;
+    }
+    a.text { color: var(--accent); font-weight: 650; align-self: center; }
+    img.shot {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: block;
+    }
+    .note {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-top: 1rem;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.2rem 1rem 0.8rem;
+    }
+    ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+    li { margin: 0.2rem 0; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.9rem; border-top: 1px solid var(--line); }
+    tr:first-child th, tr:first-child td { border-top: 0; }
+    th { width: 9.5rem; font-weight: 650; }
+    figure { margin: 1.6rem 0 0; }
+    figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 0.4rem; }
+    .key { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 50%; margin-right: 0.5rem; vertical-align: -0.08rem; box-sizing: border-box; }
+    .key.line { width: 1.5rem; height: 0.4rem; border-radius: 2px; vertical-align: 0.15rem; }
+    footer { color: var(--muted); font-size: 0.92rem; margin-top: 2rem; }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 2rem; }
+    }
+    /* page 2 */
+    .key.zone { border-radius: 3px; }
+    img.shot { height: auto; }
+    p { margin: 0.6rem 0; }
+    ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+    ol.steps li { counter-increment: s; position: relative; margin: 0 0 1rem; padding-left: 2.9rem; }
+    ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0.1rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; }
+    ol.steps strong { display: block; }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin: 1.6rem 0 0; padding: 0; }
+    .facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem; text-align: center; }
+    .facts dt { font-size: 1.35rem; font-weight: 700; }
+    .facts dd { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 34rem; margin: 1.6rem auto 0; }
+    .phones figure { margin: 0; }
+    @media (max-width: 700px) { .facts { grid-template-columns: 1fr 1fr; } th { width: 7rem; } }
+  
+    /* page 3 */
+    nav.pages { display: flex; gap: 1.1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.8rem; font-weight: 650; }
+    nav.pages a { color: var(--accent); }
+    nav.pages a[aria-current] { color: var(--ink); text-decoration: none; }
+    h3 { font-size: 1.05rem; margin: 1.6rem 0 0.5rem; }
+    dl.list { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0.3rem 1rem; }
+    dl.list div { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+    dl.list div:first-child { border-top: 0; }
+    dl.list dt { font-weight: 650; }
+    dl.list dd { margin: 0; }
+    .arch { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; }
+    .arch section { border: 2px solid var(--line); border-radius: 14px; padding: 0.2rem 0.9rem 0.9rem; position: relative; }
+    .arch section:last-child { grid-column: 1 / -1; }
+    .arch section:last-child .boxes { grid-template-columns: repeat(3, 1fr); }
+    .arch h3 { margin: 0.7rem 0 0.6rem; }
+    .boxes { display: grid; gap: 0.6rem; }
+    .box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.55rem 0.7rem; font-size: 0.95rem; line-height: 1.4; }
+    .box b { display: block; }
+    .arr { position: absolute; color: var(--accent); font-weight: 700; font-size: 1.6rem; line-height: 1; }
+    .arr.right { right: -2.05rem; top: 45%; }
+    .arr.up { top: -2.1rem; right: 24%; }
+    blockquote { margin: 0.8rem 0; padding: 0.7rem 1rem; border-left: 4px solid var(--accent); background: var(--card); border-radius: 0 10px 10px 0; }
+    svg.road { display: block; width: 100%; max-width: 34rem; margin: 1rem auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+    .facts.three { grid-template-columns: repeat(3, 1fr); }
+    table.wide th { width: 11rem; }
+    td span { display: block; color: var(--muted); font-size: 0.93rem; margin-top: 0.25rem; }
+    @media (max-width: 700px) {
+      .arch { grid-template-columns: 1fr; }
+      .arch section:last-child .boxes, .facts.three { grid-template-columns: 1fr; }
+      .arr.right { right: auto; left: 48%; top: auto; bottom: -2.05rem; transform: rotate(90deg); }
+      .arr.up { right: auto; left: 48%; }
+      table.wide th, table.wide td { display: block; width: auto; }
+      table.wide td { border-top: 0; padding-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="pages" aria-label="Pages">
+      <a href="./">Overview</a>
+      <a href="features.html">Features</a>
+      <a href="how-its-built.html" aria-current="page">How it’s built</a>
+    </nav>
+    <header>
+      <h1>How it’s built</h1>
+      <p class="lead">The design, the data pipeline and the choices behind it. The source code is private.</p>
+    </header>
+
+    <h2>The short version</h2>
+    <p>The hard part is the data, not the map. Every council writes its parking rules differently, and many only exist as legal documents. This project turns those into positions on a kerb with hours a computer can check, and says so when it cannot.</p>
+
+    <h2>Architecture</h2>
+    <div class="arch">
+      <section>
+        <span class="arr right" aria-hidden="true">⇄</span><h3>On your device</h3>
+        <div class="boxes"><div class="box"><b>Map and list</b>React, MapLibre</div><div class="box"><b>Background worker</b>Loads the rules near you and works out what is free</div><div class="box"><b>Offline copy</b>Keeps areas you have viewed</div></div>
+      </section>
+      <section>
+        <h3>Cloudflare</h3>
+        <div class="boxes"><div class="box"><b>Static files</b>The app, parking tiles and address index</div><div class="box"><b>Small server</b>Place search, sign reports, accounts</div><div class="box"><b>Storage</b>Reports, sign photos, saved places</div></div>
+      </section>
+      <section>
+        <span class="arr up" aria-hidden="true">↑</span><h3>Before each release</h3>
+        <div class="boxes"><div class="box"><b>Council sources</b>Maps, lists and traffic orders</div><div class="box"><b>Data pipeline</b>Reads, places and checks every rule</div><div class="box"><b>Parking tiles</b>About 3,000 small files</div></div>
+      </section>
+    </div>
+    <p>Most of the work is done before a release or on your own device. The parking data is plain files, so it stays quick and cheap to serve. Outside services provide the background map and some searches.</p>
+
+    <h2>The data pipeline</h2>
+    <ol class="steps">
+      <li><strong>Find</strong>Look for what a council publishes: map data, zone pages, lists of streets, or traffic orders. Record the source, its date and its licence. If the terms forbid copying, we stop there.</li>
+      <li><strong>Read</strong>Each format has its own reader. Map data needs converting. Orders are legal text, and some are scans of several hundred pages, so those go through text recognition first.</li>
+      <li><strong>Normalise</strong>Turn everything into the same shape: street, side, start, end, type of bay, hours, stay limit and permit zone.</li>
+      <li><strong>Place</strong>Match each rule to a real road and work out where on the kerb it belongs. The next section explains how.</li>
+      <li><strong>Refuse</strong>If a street, junction or measurement does not match, the rule is left out and the reason is written down. A missing line is safer than a wrong one.</li>
+      <li><strong>Check</strong>Automatic checks look for unreadable hours, bad positions and unexpected changes. Known bays are compared with the council’s own words.</li>
+      <li><strong>Build</strong>Split the results into small tiles by area, so a phone downloads only what is near you.</li>
+      <li><strong>Watch</strong>A weekly check looks for sources that have changed since we last read them.</li>
+    </ol>
+    <h3>How much can be placed</h3>
+    <p>Not every rule in an order can be put on a map safely. These are four orders read from legal text:</p>
+    <table>
+      <tr><th scope="col">Place</th><th scope="col">Lengths of kerb placed</th><th scope="col">Share</th></tr>
+      <tr><td>Middlesbrough</td><td>2,786 of 3,829</td><td>73%</td></tr>
+      <tr><td>Doncaster</td><td>2,395 of 4,151</td><td>58%</td></tr>
+      <tr><td>North Tyneside</td><td>1,997 of 3,823</td><td>52%</td></tr>
+      <tr><td>Darlington</td><td>1,312 of 2,593</td><td>51%</td></tr>
+    </table>
+    <p>Many of the rest are measured from house numbers or buildings that OpenStreetMap does not have.</p>
+
+    <h2>From a sentence to a line on the map</h2>
+    <p>A traffic order describes a bay like this (a made-up example):</p>
+    <blockquote>On the north side of Mill Street, from a point 10 metres east of its junction with Park Road, eastwards for 30 metres. Monday to Saturday, 8am to 6pm, 2 hours, no return within 1 hour.</blockquote>
+    <svg class="road" viewBox="0 0 360 190" role="img" aria-label="Diagram: from the junction with Park Road, measure 10 metres east along Mill Street, then draw a 30 metre bay on the north kerb" font-family="Segoe UI, sans-serif" font-size="12">
+      <rect x="0" y="80" width="360" height="50" fill="#e4dccf"/><rect x="30" y="0" width="44" height="190" fill="#e4dccf"/>
+      <path d="M0 105H360M52 0V190" stroke="#fffdf8" stroke-width="2" stroke-dasharray="8 6"/>
+      <circle cx="52" cy="105" r="6" fill="#8a3d12"/>
+      <path d="M112 86H292" stroke="#1f7a37" stroke-width="8"/>
+      <path d="M112 74V60M292 74V60M52 74V60" stroke="#5c5348"/>
+      <path d="M52 65H112M112 65H292" stroke="#5c5348"/>
+      <g fill="#1c1915"><text x="82" y="54" text-anchor="middle">10 m</text><text x="202" y="54" text-anchor="middle">30 m bay</text><text x="230" y="123" text-anchor="middle">Mill Street</text><text x="82" y="166">Park Road</text><text x="82" y="182" fill="#5c5348">Measured from this junction</text></g>
+      <path d="M80 162L58 112" stroke="#8a3d12"/>
+    </svg>
+    <ol class="steps">
+      <li><strong>Read the sentence</strong>Pick out the parts: the street, the side, the junction to measure from, the distances, the hours and the limit.</li>
+      <li><strong>Find the junction</strong>Look up both streets in OpenStreetMap and find where they meet. If the name matches two roads and we cannot tell which, stop.</li>
+      <li><strong>Measure along the road</strong>Walk the given distance along the road’s centre line, following its bends, to find where the bay starts and ends.</li>
+      <li><strong>Move to the kerb</strong>Shift that length sideways to the correct side of the road.</li>
+      <li><strong>Turn hours into a week</strong>“Monday to Saturday 8am to 6pm” becomes time windows that can be compared with any moment, including bank holidays.</li>
+      <li><strong>Decide the colour</strong>For the time you picked, and for your whole stay: free, pay, permit, no waiting, or unknown.</li>
+    </ol>
+    <h3>What each kind of rule becomes</h3>
+    <table class="wide">
+      <tr><th scope="row">A line on the kerb</th><td>Exact position in words or map data</td></tr>
+      <tr><th scope="row">One dot on that street</th><td>Only the street is named</td></tr>
+      <tr><th scope="row">An outlined area, never a free street</th><td>Only the zone’s shape and hours</td></tr>
+      <tr><th scope="row">“Check the sign”, never green</th><td>Hours missing or unclear</td></tr>
+    </table>
+
+    <h2>Hard problems</h2>
+    <dl class="list">
+      <div><dt>Central London was too heavy</dt><dd>An earlier version downloaded 7 MB of rules for one view. Splitting the data into tiles cut that to about 246 kB. In a slowed-down browser test, loading and reading the rules went from 4.2 seconds to 0.6.</dd></div>
+      <div><dt>Search could not find ordinary addresses</dt><dd>We built an index of UK streets and house numbers. In a test of 900 random addresses with postcodes, 897 came back within 200 metres.</dd></div>
+      <div><dt>Not knowing is different from free</dt><dd>A blank road on a map can look like free parking. Here, one function decides every status, a road with no data is never shown as free, and the app says so.</dd></div>
+      <div><dt>Many councils, no common format</dt><dd>More than 100 sources, each with its own layout and wording for hours. Each one can be switched off on its own if a council asks.</dd></div>
+    </dl>
+
+    <h2>Technology choices</h2>
+    <table class="wide">
+      <tr><th scope="row">React and Vite</th><td>The screen is one large interactive map with a list that must agree with it. Components keep the two in step.<span>Trade-off: more code to download than a plain page, so size limits are checked on every build.</span></td></tr>
+      <tr><th scope="row">MapLibre GL</th><td>Open source, draws on the graphics chip, and can recolour thousands of lines without reloading them.<span>Trade-off: needs a device with working graphics support.</span></td></tr>
+      <tr><th scope="row">Web Workers</th><td>Reading and sorting parking rules is heavy. Doing it off the main thread keeps the map smooth.<span>Trade-off: two halves of the app must pass messages, which is harder to debug.</span></td></tr>
+      <tr><th scope="row">Adaptive tiles, not whole files</th><td>Busy cities are split into small squares and quiet areas into large ones.<span>Trade-off: an extra build step, and a test to prove both forms give the same answers.</span></td></tr>
+      <tr><th scope="row">Cloudflare Workers</th><td>The app is mostly files, so it can be served close to the user with only a small server behind it.<span>Trade-off: strict limits on processing time, so heavy work happens before release or on the device.</span></td></tr>
+      <tr><th scope="row">Our own address index</th><td>General place search kept missing small places and house numbers. Ours is plain files, needs no search server, and usually answers in under a tenth of a second.<span>Trade-off: it must be rebuilt to pick up new streets.</span></td></tr>
+      <tr><th scope="row">Postgres on Neon</th><td>Used only for optional accounts. The database itself stops one person’s rows being read by another.<span>Trade-off: a second database to look after.</span></td></tr>
+      <tr><th scope="row">Python and Node scripts</th><td>Python handles map geometry and text recognition well. Node shares the app’s own rule reader, so the pipeline and the app agree.<span>Trade-off: two languages in one project.</span></td></tr>
+      <tr><th scope="row">Capacitor</th><td>Wraps the same app for Android and iPhone without writing it again. Built and tested on simulators, not in the app stores yet.<span>Trade-off: less native feel than a separate app.</span></td></tr>
+    </table>
+
+    <h2>Testing</h2>
+    <dl class="facts three">
+      <div><dt>690</dt><dd>unit tests</dd></div>
+      <div><dt>52</dt><dd>browser tests, on phone and computer sizes</dd></div>
+      <div><dt>250</dt><dd>data files checked before each release</dd></div>
+    </dl>
+    <p>The answer for every parking rule is also recorded at fixed moments, so a change that alters any of them by accident is caught before release. It has not been tested on every phone, and coverage is still growing.</p>
+
+    <footer>Updated 26 December 2026. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Basemap by <a href="https://openfreemap.org">OpenFreeMap</a>. Every source and licence is on the app’s <a href="https://freeparkingfinder.aden.website/data.html">data page</a>.</footer>
+  </main>
+</body>
+</html>

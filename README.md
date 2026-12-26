@@ -4,7 +4,7 @@
 
 **A free map of where you can park for free on UK streets, built from councils’ own published rules.**
 
-[**Open the map**](https://freeparkingfinder.aden.website) · [What it is and how it works](https://arbzy1.github.io/freeparkingfinder/)
+[**Open the map**](https://freeparkingfinder.aden.website) · [Every feature](docs/features.md) · [How it’s built](docs/how-its-built.md) · [Website](https://arbzy1.github.io/freeparkingfinder/)
 
 <img src="docs/islington-kerb-bays.png" alt="Islington on a Sunday afternoon: green lines mark each bay that is free, with the time it stops being free" width="900">
 
@@ -30,6 +30,33 @@ Free Parking Finder puts those rules on one map, so you can see where you could 
 4. **It checks the clock.** It compares each bay’s hours with the day and time you picked and how long you want to stay, including bank holidays. The colour is the answer.
 5. **It says when it is unsure.** If the hours are missing or unclear, the app says “check the sign”. It does not guess, and it never colours a street green just because we have no rules for it.
 
+In a picture:
+
+```mermaid
+flowchart TB
+  subgraph device [On your device]
+    UI["Map and list<br/>React, MapLibre"]
+    BG["Background worker<br/>works out what is free"]
+    OFF["Offline copy"]
+    UI --- BG
+    BG --- OFF
+  end
+  subgraph cf [Cloudflare]
+    FILES["Static files<br/>app, parking tiles, address index"]
+    SRV["Small server<br/>search, sign reports, accounts"]
+    DB[("Storage<br/>reports, photos, saved places")]
+    SRV --- DB
+  end
+  subgraph pre [Before each release]
+    SRC["Council sources<br/>maps, lists, traffic orders"] --> PIPE["Data pipeline<br/>read, place, check"] --> TILES["Parking tiles"]
+  end
+  TILES --> FILES
+  FILES --> BG
+  UI <--> SRV
+```
+
+[How it’s built](docs/how-its-built.md) covers the data pipeline, how a written rule becomes a line on the map, and the technology choices.
+
 ## What you can do with it
 
 - Search an address, postcode, street or town
@@ -38,6 +65,8 @@ Free Parking Finder puts those rules on one map, so you can see where you could 
 - Choose a permit zone to see its hours and outline
 - Set a timer for moving the car
 - Use it on a phone or a computer, with no account
+
+That is the short list. See [every feature](docs/features.md).
 
 <div align="center">
 <img src="docs/islington-phone.png" alt="The app on a phone in Islington, with the nearest free bay listed under the map" width="280">
