@@ -104,22 +104,28 @@ The colour says whether it is free at the time you picked.
 
 ## Areas covered
 
-The map holds about 418,000 bays and yellow lines, 12,000 roads with one dot each, and 2,300 permit zones and parking areas (26 December 2026). The map is live and still being built. New areas are added as councils’ rules are found and checked. Outside the places below, it shows only the street parking that volunteers have added to OpenStreetMap, which is often very little.
+The map holds about 576,000 bays and yellow lines, 14,000 roads with one dot each, 2,400 permit zones and parking areas, and 1,997 council car parks (1 January 2027). The map is live and still being built. New areas are added as councils’ rules are found and checked. Outside the places below, it shows only the street parking that volunteers have added to OpenStreetMap, which is often very little.
 
 ### Exact bays or yellow lines
 
 | Region | Places |
 |---|---|
 | London | Camden, City of London, Haringey, Harrow, Islington, Kingston upon Thames, Lambeth, Southwark, Sutton, Westminster, part of Hounslow, and Transport for London red routes |
-| South East | All of Surrey, Eastbourne, Hastings, Lewes, Rother, Southampton, Portsmouth, Bracknell Forest, Folkestone town centre, Canterbury, Herne Bay, Whitstable and the villages near them |
-| South West | Bristol, Exeter, about 200 other Devon towns and villages, and Torbay |
-| East | Cambridge, Fenland, Huntingdonshire, South Cambridgeshire, Norwich, the rest of Norfolk, St Albans, Brentwood, Watford |
-| Midlands | Nottingham, Nottinghamshire, all of Staffordshire outside Stoke-on-Trent, Telford and Wrekin, Wolverhampton, Dudley |
-| Yorkshire and North East | Leeds, Sheffield, Bradford, Kirklees, York, Harrogate, Doncaster, Middlesbrough, Darlington, North Tyneside, Northumberland |
-| North West | Blackpool, Cheshire West and Chester, Warrington, Carlisle, Workington, Whitehaven, Barrow, Penrith, Maryport, Cockermouth and other Cumbrian towns, and some free bays in Blackburn |
+| South East | All of Surrey, Eastbourne, Hastings, Lewes, Rother, Southampton, Portsmouth, Bracknell Forest, Folkestone town centre, Canterbury, Herne Bay, Whitstable and the villages near them, Reading, Olney |
+| South West | Bristol, South Gloucestershire, Plymouth, Exeter, about 200 other Devon towns and villages, Torbay, Dorset |
+| East | Cambridge, Fenland, Huntingdonshire, South Cambridgeshire, Norwich, the rest of Norfolk, St Albans, Brentwood, Watford, Colchester |
+| Midlands | Nottingham, Nottinghamshire, all of Staffordshire outside Stoke-on-Trent, Telford and Wrekin, Wolverhampton, Dudley, Sandwell |
+| Yorkshire and North East | Leeds, Sheffield, Bradford, Kirklees, York, most of North Yorkshire, Doncaster, Middlesbrough, Darlington, Sunderland, North Tyneside, Northumberland |
+| North West | Blackpool, Cheshire West and Chester, Warrington, Carlisle, Workington, Whitehaven, Barrow, Penrith, Maryport, Cockermouth and other Cumbrian towns, Liverpool, Oldham, Preston, Lancaster, Burnley and most of Lancashire, and some free bays in Blackburn |
 | Scotland | Edinburgh, North Ayrshire, Angus |
+| Wales | Swansea, Pembrokeshire, Wrexham |
+| Northern Ireland | Belfast, Derry/Londonderry and about 45 other towns |
 
 Some of these are only partly complete. Camden, the City of London and Westminster have bays but no yellow lines. York has yellow lines but no bays. Bay hours are often missing in Edinburgh, Nottingham, Bradford and Wolverhampton, and most line hours are missing in Dudley and Angus. In towns read from traffic orders, some streets are missing because the order’s wording could not be placed safely.
+
+### Council car parks
+
+1,997 in 122 council areas, with opening times and prices where the council publishes them.
 
 ### Permit zones
 
@@ -135,12 +141,12 @@ A zone is an area, not a free street. The hours are missing for Perth, Harlow an
 | Region | Places |
 |---|---|
 | London | Barnet, Bexley, Bromley, Croydon, Ealing, Havering, Hounslow, Richmond upon Thames, Tower Hamlets, Waltham Forest |
-| South and East | Bedford, Brighton and Hove, Dacorum, Dover, East Hertfordshire, East Suffolk, Isle of Wight, Luton, Milton Keynes, North Hertfordshire, Portsmouth, Reading, Slough, Stevenage, Thurrock, Watford, Welwyn Hatfield, Windsor and Maidenhead |
-| Midlands | Birmingham, Coventry, Derby, Derbyshire, Leicester, Lincolnshire towns, Stoke-on-Trent |
-| North | Bolton, Hartlepool, Liverpool, Manchester, Newcastle upon Tyne, Wigan |
+| South and East | Bedford, Brighton and Hove, Central Bedfordshire, Dacorum, Dover, East Hertfordshire, East Suffolk, Isle of Wight, Luton, Milton Keynes, North Hertfordshire, Peterborough, Portsmouth, Reading, Slough, Somerset towns, Southend-on-Sea, Gloucester, Stevenage, Thurrock, Watford, Welwyn Hatfield, Windsor and Maidenhead |
+| Midlands | Birmingham, Coventry, Derby, Derbyshire, Hereford, Leicester, Lincolnshire towns, Shropshire, Stoke-on-Trent |
+| North | Bolton, Hartlepool, Liverpool, Manchester, Newcastle upon Tyne, Sunderland, Tameside, Wigan, York |
 | Scotland and Wales | Aberdeen, Dundee, East Lothian, Inverclyde, Cardiff |
 
-A dot says what applies on that road, but not exactly where the bays are. Reading, Slough, Bolton, East Hertfordshire, and nearly all of Windsor and Maidenhead have no published hours, so their roads say to check the sign. Cardiff and Dover are only partly covered. Birmingham has 232 streets, mostly in the city centre, Jewellery Quarter, Digbeth and Ladywood. We know each street’s zone and hours there, but not that every street has a bay.
+A dot says what applies on that road, but not exactly where the bays are. East Hertfordshire, Central Bedfordshire, Shropshire and Tameside have no published hours, and nor do most roads in Slough, Peterborough, and Windsor and Maidenhead, so those roads say to check the sign. Cardiff and Dover are only partly covered. Birmingham has 232 streets, mostly in the city centre, Jewellery Quarter, Digbeth and Ladywood. We know each street’s zone and hours there, but not that every street has a bay.
 
 ## Found a mistake?
 
